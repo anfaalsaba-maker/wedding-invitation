@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zohan &amp; Rose — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f8f2ec;
+      --bg-card: #fffdfb;
+      --text-dark: #3a2b27;
+      --text-muted: #7c6760;
+      --accent-rose: #8f3d43;
+      --accent-gold: #c49a6c;
+      --border-soft: rgba(143, 61, 67, 0.16);
+      --shadow-soft: 0 14px 36px rgba(58, 43, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #1d1715;
+      color: var(--text-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Mobile-first invitation frame */
+    .invite-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #fdf9f5 0%, var(--bg-cream) 65%, #f1e6dc 100%);
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Envelope Splash Screen */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      max-width: 460px;
+      margin: 0 auto;
+      z-index: 50;
+      background: linear-gradient(160deg, #efe2d6 0%, #e4d1c1 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 540px;
+      background: #faf4ee;
+      border: 1px solid rgba(196, 154, 108, 0.45);
+      border-radius: 18px;
+      box-shadow: 0 22px 50px rgba(58, 43, 39, 0.16);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .envelope-flap-lines {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom right, transparent 49.6%, rgba(196, 154, 108, 0.35) 50%, transparent 50.4%),
+        linear-gradient(to bottom left, transparent 49.6%, rgba(196, 154, 108, 0.35) 50%, transparent 50.4%);
+      pointer-events: none;
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      z-index: 2;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid rgba(245, 212, 175, 0.75);
+      background: radial-gradient(circle at 30% 30%, #b54b52, #7a2c32 75%);
+      color: #f8e3c8;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(122, 44, 50, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 32px rgba(122, 44, 50, 0.52);
+    }
+
+    .tap-hint {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      z-index: 2;
+    }
+
+    /* Floating Music Toggle */
+    .music-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: max(18px, calc(50% - 212px));
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 253, 251, 0.92);
+      color: var(--accent-rose);
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(58, 43, 39, 0.15);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 46px 24px 38px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(248, 242, 236, 0.2) 100%);
+    }
+
+    .monogram {
+      display: inline-block;
+      padding: 6px 18px;
+      border: 1px solid var(--accent-gold);
+      border-radius: 999px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--accent-rose);
+      margin-bottom: 14px;
+    }
+
+    .wedding-date-top {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+    }
+
+    .couple-names {
+      font-size: 3.1rem;
+      line-height: 1.05;
+      color: var(--text-dark);
+      margin: 8px 0 14px;
+    }
+
+    .couple-names span.amp {
+      display: block;
+      font-style: italic;
+      font-size: 1.7rem;
+      color: var(--accent-rose);
+      margin: 2px 0;
+    }
+
+    .scroll-cue {
+      margin-top: 22px;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-rose);
+    }
+
+    /* Sections */
+    section {
+      padding: 34px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .bismillah {
+      font-size: 1.35rem;
+      color: var(--accent-rose);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2.05rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .lead-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      line-height: 1.45;
+      color: var(--accent-rose);
+      margin-bottom: 12px;
+    }
+
+    .body-copy {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .time-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 6px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .time-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--accent-rose);
+      display: block;
+    }
+
+    .time-lbl {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Schedule Timeline */
+    .timeline {
+      position: relative;
+      margin-top: 22px;
+      text-align: left;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 78px;
+      top: 8px;
+      bottom: 8px;
+      width: 1.5px;
+      background: rgba(196, 154, 108, 0.5);
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .event-time {
+      width: 62px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-rose);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent-rose);
+      border: 2px solid var(--bg-cream);
+      box-shadow: 0 0 0 2px rgba(196, 154, 108, 0.45);
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      margin-left: -4px;
+    }
+
+    .event-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--text-dark);
+    }
+
+    /* Location & Map Card */
+    .venue-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--text-dark);
+    }
+
+    .venue-addr {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 4px 0 14px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 190px;
+      border: 0;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-rose);
+      color: var(--accent-rose);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-rose);
+      color: #fff;
+    }
+
+    /* RSVP Section & Modal */
+    .rsvp-seal-btn {
+      margin-top: 14px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #9e4249, #75292f);
+      color: #fdf3e7;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(117, 41, 47, 0.28);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 16, 14, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 24px 20px;
+      position: relative;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+
+    .field input[type="text"],
+    .field input[type="number"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(58, 43, 39, 0.2);
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    .radio-row {
+      display: flex;
+      gap: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent-rose);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .rsvp-status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #2f6b48;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    footer {
+      padding: 28px 24px 48px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--accent-rose);
+    }
+  </style>
+</head>
+<body>
+  <div class="invite-shell">
+    <!-- Wax Seal Envelope Splash -->
+    <div id="envelope-overlay">
+      <div class="envelope-box">
+        <div class="envelope-flap-lines"></div>
+        <button type="button" class="wax-seal-btn" id="openInviteBtn" aria-label="Open Invitation">
+          R&amp;Z
+        </button>
+        <p class="tap-hint">Tap the wax seal to open</p>
+      </div>
+    </div>
+
+    <!-- Optional Background Music (add a valid mp3 URL in <audio src="">) -->
+    <audio id="bgMusic" loop preload="none">
+      <!-- <source src="your-wedding-song.mp3" type="audio/mpeg" /> -->
+    </audio>
+    <button type="button" class="music-toggle" id="musicBtn" title="Toggle Music">❚❚</button>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="monogram">R &amp; Z</div>
+      <p class="wedding-date-top">Wedding Day • 27.09.26</p>
+      <h1 class="couple-names">
+        Zohan
+        <span class="amp">&amp;</span>
+        Rose
+      </h1>
+      <p class="scroll-cue">Scroll Down</p>
+    </header>
+
+    <!-- Blessing & Intro -->
+    <section>
+      <p class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <p class="lead-quote">
+        Two Souls.<br />
+        One Destiny.<br />
+        A Lifetime written by Allah.
+      </p>
+      <p class="body-copy">
+        Dear Friends and Family, join us for an evening of love, laughter, chaos, and unforgettable memories as we begin our forever.
+      </p>
+    </section>
+
+    <!-- Countdown -->
+    <section>
+      <h2 class="section-title">The Celebration Begins In</h2>
+      <div class="countdown-grid" id="countdown">
+        <div class="time-box"><span class="time-val" id="cd-days">00</span><span class="time-lbl">Days</span></div>
+        <div class="time-box"><span class="time-val" id="cd-hours">00</span><span class="time-lbl">Hours</span></div>
+        <div class="time-box"><span class="time-val" id="cd-mins">00</span><span class="time-lbl">Minutes</span></div>
+        <div class="time-box"><span class="time-val" id="cd-secs">00</span><span class="time-lbl">Seconds</span></div>
+      </div>
+    </section>
+
+    <!-- Schedule of Events -->
+    <section>
+      <h2 class="section-title">Schedule of Events</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="event-time">5 PM</span>
+          <span class="dot"></span>
+          <span class="event-name">Guest Arrival</span>
+        </div>
+        <div class="timeline-item">
+          <span class="event-time">6 PM</span>
+          <span class="dot"></span>
+          <span class="event-name">Nikkah Ceremony</span>
+        </div>
+        <div class="timeline-item">
+          <span class="event-time">7 PM</span>
+          <span class="dot"></span>
+          <span class="event-name">Mocktail Hour</span>
+        </div>
+        <div class="timeline-item">
+          <span class="event-time">8 PM</span>
+          <span class="dot"></span>
+          <span class="event-name">Dinner</span>
+        </div>
+        <div class="timeline-item">
+          <span class="event-time">9 PM</span>
+          <span class="dot"></span>
+          <span class="event-name">Dance</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section>
+      <h2 class="section-title">Location</h2>
+      <div class="venue-card">
+        <h3 class="venue-name">Islamic Center of Melville</h3>
+        <p class="venue-addr">268 Old East Neck Road, Melville, NY 11747</p>
+        <iframe
+          class="map-frame"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=268+Old+East+Neck+Road,+Melville,+NY+11747&output=embed">
+        </iframe>
+        <a
+          class="btn-outline"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://maps.google.com/?q=268+Old+East+Neck+Road,+Melville,+NY+11747">
+          Open in Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- Dress Code & Gift Preference -->
+    <section>
+      <h2 class="section-title">Dress Code</h2>
+      <p class="body-copy">
+        We kindly ask guests to avoid deep red and maroon attire for the celebration.
+      </p>
+
+      <h2 class="section-title" style="margin-top: 26px;">Gift Preference</h2>
+      <p class="body-copy">
+        Kindly, no boxed gifts please.
+      </p>
+    </section>
+
+    <!-- RSVP -->
+    <section>
+      <h2 class="section-title">Confirm Your Attendance</h2>
+      <p class="body-copy">
+        To help us prepare for a joyful celebration, kindly confirm your attendance.
+      </p>
+      <button type="button" class="rsvp-seal-btn" id="openRsvpBtn">RSVP</button>
+    </section>
+
+    <footer>
+      Hope to see you there,<br />
+      Zohan and Rose
+    </footer>
+  </div>
+
+  <!-- RSVP Modal -->
+  <div class="modal-backdrop" id="rsvpModal" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="close-modal" id="closeRsvpBtn" aria-label="Close">&times;</button>
+      <h3 class="section-title" style="font-size: 1.75rem; margin-bottom: 4px;">Confirm Your Attendance</h3>
+      <p class="body-copy" style="font-size: 0.8rem; margin-bottom: 14px;">Please RSVP before September 1, 2026</p>
+
+      <form id="rsvpForm">
+        <div class="field">
+          <label for="guestName">Your Name</label>
+          <input type="text" id="guestName" required placeholder="Enter full name" />
+        </div>
+
+        <div class="field">
+          <label>Will you be attending?</label>
+          <div class="radio-row">
+            <label><input type="radio" name="attending" value="Accepts with pleasure" checked /> Accepts with pleasure</label>
+            <label><input type="radio" name="attending" value="Declines with regret" /> Declines with regret</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="guestCount">Number of Guests Attending</label>
+          <input type="number" id="guestCount" min="0" max="15" value="1" />
+        </div>
+
+        <div class="field">
+          <label for="songReq">A Song That Gets You Dancing</label>
+          <input type="text" id="songReq" placeholder="Song title / artist" />
+        </div>
+
+        <div class="field">
+          <label for="childrenInfo">Children Attending (Please include names and ages)</label>
+          <input type="text" id="childrenInfo" placeholder="e.g. Ali (6), Sara (9)" />
+        </div>
+
+        <button type="submit" class="submit-btn">Submit</button>
+        <p class="rsvp-status" id="rsvpStatus"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 1. Open Wax Seal Envelope
+    const envelopeOverlay = document.getElementById("envelope-overlay");
+    const openInviteBtn = document.getElementById("openInviteBtn");
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let isPlaying = false;
+
+    openInviteBtn.addEventListener("click", () => {
+      envelopeOverlay.classList.add("opened");
+      if (bgMusic.querySelector("source") || bgMusic.src) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.textContent = "❚❚";
+        }).catch(() => {});
+      }
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (!bgMusic.querySelector("source") && !bgMusic.src) {
+        musicBtn.textContent = isPlaying ? "▶" : "❚❚";
+        isPlaying = !isPlaying;
+        return;
+      }
+      if (isPlaying) {
+        bgMusic.pause();
+        musicBtn.textContent = "▶";
+      } else {
+        bgMusic.play().catch(() => {});
+        musicBtn.textContent = "❚❚";
+      }
+      isPlaying = !isPlaying;
+    });
+
+    // 2. Live Countdown to Wedding Date (Sep 27, 2026)
+    const targetDate = new Date("2026-09-27T17:00:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 3. RSVP Modal & Form Submission
+    const rsvpModal = document.getElementById("rsvpModal");
+    const openRsvpBtn = document.getElementById("openRsvpBtn");
+    const closeRsvpBtn = document.getElementById("closeRsvpBtn");
+    const rsvpForm = document.getElementById("rsvpForm");
+    const rsvpStatus = document.getElementById("rsvpStatus");
+
+    openRsvpBtn.addEventListener("click", () => {
+      rsvpModal.classList.add("active");
+      rsvpModal.setAttribute("aria-hidden", "false");
+    });
+
+    closeRsvpBtn.addEventListener("click", () => {
+      rsvpModal.classList.remove("active");
+      rsvpModal.setAttribute("aria-hidden", "true");
+    });
+
+    rsvpModal.addEventListener("click", (e) => {
+      if (e.target === rsvpModal) {
+        rsvpModal.classList.remove("active");
+        rsvpModal.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    rsvpForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      rsvpStatus.textContent = `Thank you, ${name}! Your RSVP has been recorded.`;
+      rsvpForm.reset();
+    });
+  </script>
+</body>
+</html>

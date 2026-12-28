@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sajawal &amp; Daughter of Muhammad Ali — Wedding Invitation</title>
+  <title>Zohan &amp; Rose — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -38,6 +38,7 @@
       min-height: 100vh;
     }
 
+    /* Mobile-first invitation frame */
     .invite-shell {
       width: 100%;
       max-width: 460px;
@@ -85,7 +86,6 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
       overflow: hidden;
     }
 
@@ -108,9 +108,10 @@
       background: radial-gradient(circle at 30% 30%, #b54b52, #7a2c32 75%);
       color: #f8e3c8;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       font-style: italic;
       font-weight: 600;
+      letter-spacing: 1px;
       cursor: pointer;
       box-shadow: 0 10px 26px rgba(122, 44, 50, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.25);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -118,41 +119,39 @@
 
     .wax-seal-btn:hover {
       transform: scale(1.06);
+      box-shadow: 0 14px 32px rgba(122, 44, 50, 0.52);
     }
 
     .tap-hint {
       margin-top: 18px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-muted);
       z-index: 2;
     }
 
-    /* Music Bar */
-    .music-pill {
+    /* Floating Music Toggle */
+    .music-toggle {
       position: fixed;
-      bottom: 18px;
-      right: max(16px, calc(50% - 214px));
+      bottom: 20px;
+      right: max(18px, calc(50% - 212px));
       z-index: 30;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
       border: 1px solid var(--border-soft);
-      background: rgba(255, 253, 251, 0.94);
+      background: rgba(255, 253, 251, 0.92);
       color: var(--accent-rose);
-      font-size: 0.76rem;
-      font-weight: 500;
+      font-size: 0.95rem;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(58, 43, 39, 0.16);
+      box-shadow: 0 8px 22px rgba(58, 43, 39, 0.15);
       backdrop-filter: blur(6px);
     }
 
-    /* Hero */
+    /* Hero Section */
     .hero {
-      padding: 46px 24px 36px;
+      padding: 46px 24px 38px;
       text-align: center;
       border-bottom: 1px solid var(--border-soft);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(248, 242, 236, 0.2) 100%);
@@ -171,8 +170,8 @@
     }
 
     .wedding-date-top {
-      font-size: 0.76rem;
-      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--text-muted);
       margin-bottom: 10px;
@@ -184,8 +183,8 @@
     }
 
     .couple-names {
-      font-size: 2.85rem;
-      line-height: 1.08;
+      font-size: 3.1rem;
+      line-height: 1.05;
       color: var(--text-dark);
       margin: 8px 0 14px;
     }
@@ -193,27 +192,22 @@
     .couple-names span.amp {
       display: block;
       font-style: italic;
-      font-size: 1.55rem;
+      font-size: 1.7rem;
       color: var(--accent-rose);
-      margin: 4px 0;
-    }
-
-    .couple-names span.bride-line {
-      display: block;
-      font-size: 2.05rem;
-      line-height: 1.2;
+      margin: 2px 0;
     }
 
     .scroll-cue {
-      margin-top: 20px;
+      margin-top: 22px;
       font-size: 0.75rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent-rose);
     }
 
+    /* Sections */
     section {
-      padding: 32px 24px;
+      padding: 34px 24px;
       text-align: center;
       border-bottom: 1px solid var(--border-soft);
     }
@@ -225,7 +219,7 @@
     }
 
     .section-title {
-      font-size: 2rem;
+      font-size: 2.05rem;
       color: var(--text-dark);
       margin-bottom: 12px;
     }
@@ -233,7 +227,7 @@
     .lead-quote {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.32rem;
+      font-size: 1.35rem;
       line-height: 1.45;
       color: var(--accent-rose);
       margin-bottom: 12px;
@@ -250,7 +244,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 18px;
     }
 
     .time-box {
@@ -263,60 +257,77 @@
 
     .time-val {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
+      font-size: 1.8rem;
       font-weight: 600;
       color: var(--accent-rose);
       display: block;
     }
 
     .time-lbl {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
 
-    /* Event Dates & Schedule */
-    .events-list {
-      margin-top: 18px;
-      display: grid;
-      gap: 12px;
+    /* Schedule Timeline */
+    .timeline {
+      position: relative;
+      margin-top: 22px;
       text-align: left;
     }
 
-    .event-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: var(--shadow-soft);
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 78px;
+      top: 8px;
+      bottom: 8px;
+      width: 1.5px;
+      background: rgba(196, 154, 108, 0.5);
     }
 
-    .event-title {
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .event-time {
+      width: 62px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-rose);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent-rose);
+      border: 2px solid var(--bg-cream);
+      box-shadow: 0 0 0 2px rgba(196, 154, 108, 0.45);
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      margin-left: -4px;
+    }
+
+    .event-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: var(--text-dark);
     }
 
-    .event-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .event-date-badge {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent-rose);
-      background: rgba(143, 61, 67, 0.08);
-      padding: 6px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Location */
+    /* Location & Map Card */
     .venue-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -333,7 +344,7 @@
     }
 
     .venue-addr {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       margin: 4px 0 14px;
     }
@@ -364,10 +375,10 @@
       color: #fff;
     }
 
-    /* RSVP */
+    /* RSVP Section & Modal */
     .rsvp-seal-btn {
       margin-top: 14px;
-      padding: 13px 28px;
+      padding: 14px 28px;
       border-radius: 999px;
       border: none;
       background: linear-gradient(135deg, #9e4249, #75292f);
@@ -467,11 +478,11 @@
     }
 
     footer {
-      padding: 28px 24px 56px;
+      padding: 28px 24px 48px;
       text-align: center;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       color: var(--accent-rose);
     }
   </style>
@@ -483,34 +494,31 @@
       <div class="envelope-box">
         <div class="envelope-flap-lines"></div>
         <button type="button" class="wax-seal-btn" id="openInviteBtn" aria-label="Open Invitation">
-          S &amp; A
+          R&amp;Z
         </button>
         <p class="tap-hint">Tap the wax seal to open</p>
       </div>
     </div>
 
-    <!-- Music Player: Replace src below with a direct .mp3 link to "Karam Khudaya Hai" -->
-    <audio id="bgMusic" loop preload="auto">
-      <source src="karam-khudaya-hai.mp3" type="audio/mpeg" />
+    <!-- Optional Background Music (add a valid mp3 URL in <audio src="">) -->
+    <audio id="bgMusic" loop preload="none">
+      <!-- <source src="your-wedding-song.mp3" type="audio/mpeg" /> -->
     </audio>
-    <button type="button" class="music-pill" id="musicBtn" title="Play/Pause Karam Khudaya Hai">
-      <span id="musicIcon">▶</span>
-      <span>Karam Khudaya Hai</span>
-    </button>
+    <button type="button" class="music-toggle" id="musicBtn" title="Toggle Music">❚❚</button>
 
     <!-- Hero -->
     <header class="hero">
-      <div class="monogram">Sajawal &amp; Family</div>
-      <p class="wedding-date-top">27 Dec • 28 Dec • 31 Dec 2026</p>
+      <div class="monogram">R &amp; Z</div>
+      <p class="wedding-date-top">Wedding Day • 27.09.26</p>
       <h1 class="couple-names">
-        Sajawal
+        Zohan
         <span class="amp">&amp;</span>
-        <span class="bride-line">Daughter of Muhammad Ali</span>
+        Rose
       </h1>
       <p class="scroll-cue">Scroll Down</p>
     </header>
 
-    <!-- Blessing -->
+    <!-- Blessing & Intro -->
     <section>
       <p class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
       <p class="lead-quote">
@@ -519,14 +527,13 @@
         A Lifetime written by Allah.
       </p>
       <p class="body-copy">
-        Dear Friends and Family, we warmly invite you to join us on our special days filled with love, blessings, and unforgettable memories.
+        Dear Friends and Family, join us for an evening of love, laughter, chaos, and unforgettable memories as we begin our forever.
       </p>
     </section>
 
-    <!-- Countdown to Mehndi (27 Dec 2026) -->
+    <!-- Countdown -->
     <section>
-      <h2 class="section-title">Celebrations Begin In</h2>
-      <p class="body-copy" style="font-size: 0.82rem;">Countdown to Mehndi — December 27, 2026</p>
+      <h2 class="section-title">The Celebration Begins In</h2>
       <div class="countdown-grid" id="countdown">
         <div class="time-box"><span class="time-val" id="cd-days">00</span><span class="time-lbl">Days</span></div>
         <div class="time-box"><span class="time-val" id="cd-hours">00</span><span class="time-lbl">Hours</span></div>
@@ -535,32 +542,34 @@
       </div>
     </section>
 
-    <!-- Event Dates -->
+    <!-- Schedule of Events -->
     <section>
-      <h2 class="section-title">Wedding Schedule</h2>
-      <div class="events-list">
-        <div class="event-card">
-          <div>
-            <div class="event-title">Mehndi</div>
-            <div class="event-sub">Evening Celebration</div>
-          </div>
-          <span class="event-date-badge">27 Dec 2026</span>
+      <h2 class="section-title">Schedule of Events</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="event-time">5 PM</span>
+          <span class="dot"></span>
+          <span class="event-name">Guest Arrival</span>
         </div>
-
-        <div class="event-card">
-          <div>
-            <div class="event-title">Barat</div>
-            <div class="event-sub">Nikkah &amp; Ceremony</div>
-          </div>
-          <span class="event-date-badge">28 Dec 2026</span>
+        <div class="timeline-item">
+          <span class="event-time">6 PM</span>
+          <span class="dot"></span>
+          <span class="event-name">Nikkah Ceremony</span>
         </div>
-
-        <div class="event-card">
-          <div>
-            <div class="event-title">Walima</div>
-            <div class="event-sub">Reception &amp; Dinner</div>
-          </div>
-          <span class="event-date-badge">31 Dec 2026</span>
+        <div class="timeline-item">
+          <span class="event-time">7 PM</span>
+          <span class="dot"></span>
+          <span class="event-name">Mocktail Hour</span>
+        </div>
+        <div class="timeline-item">
+          <span class="event-time">8 PM</span>
+          <span class="dot"></span>
+          <span class="event-name">Dinner</span>
+        </div>
+        <div class="timeline-item">
+          <span class="event-time">9 PM</span>
+          <span class="dot"></span>
+          <span class="event-name">Dance</span>
         </div>
       </div>
     </section>
@@ -569,19 +578,19 @@
     <section>
       <h2 class="section-title">Location</h2>
       <div class="venue-card">
-        <h3 class="venue-name">Hospital Road</h3>
-        <p class="venue-addr">Hospital Road, Shahnikdur</p>
+        <h3 class="venue-name">Islamic Center of Melville</h3>
+        <p class="venue-addr">268 Old East Neck Road, Melville, NY 11747</p>
         <iframe
           class="map-frame"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Hospital+Road+Shahnikdur&output=embed">
+          src="https://www.google.com/maps?q=268+Old+East+Neck+Road,+Melville,+NY+11747&output=embed">
         </iframe>
         <a
           class="btn-outline"
           target="_blank"
           rel="noopener noreferrer"
-          href="https://maps.google.com/?q=Hospital+Road+Shahnikdur">
+          href="https://maps.google.com/?q=268+Old+East+Neck+Road,+Melville,+NY+11747">
           Open in Maps
         </a>
       </div>
@@ -594,9 +603,9 @@
         We kindly ask guests to avoid deep red and maroon attire for the celebration.
       </p>
 
-      <h2 class="section-title" style="margin-top: 24px;">Gift Preference</h2>
+      <h2 class="section-title" style="margin-top: 26px;">Gift Preference</h2>
       <p class="body-copy">
-        Your prayers and presence are our greatest gift; kindly no boxed gifts please.
+        Kindly, no boxed gifts please.
       </p>
     </section>
 
@@ -604,14 +613,14 @@
     <section>
       <h2 class="section-title">Confirm Your Attendance</h2>
       <p class="body-copy">
-        Kindly let us know if you will join us for Mehndi, Barat, or Walima.
+        To help us prepare for a joyful celebration, kindly confirm your attendance.
       </p>
       <button type="button" class="rsvp-seal-btn" id="openRsvpBtn">RSVP</button>
     </section>
 
     <footer>
       Hope to see you there,<br />
-      Sajawal &amp; Daughter of Muhammad Ali
+      Zohan and Rose
     </footer>
   </div>
 
@@ -620,7 +629,7 @@
     <div class="modal-card">
       <button type="button" class="close-modal" id="closeRsvpBtn" aria-label="Close">&times;</button>
       <h3 class="section-title" style="font-size: 1.75rem; margin-bottom: 4px;">Confirm Your Attendance</h3>
-      <p class="body-copy" style="font-size: 0.8rem; margin-bottom: 14px;">Sajawal &amp; Daughter of Muhammad Ali</p>
+      <p class="body-copy" style="font-size: 0.8rem; margin-bottom: 14px;">Please RSVP before September 1, 2026</p>
 
       <form id="rsvpForm">
         <div class="field">
@@ -638,17 +647,17 @@
 
         <div class="field">
           <label for="guestCount">Number of Guests Attending</label>
-          <input type="number" id="guestCount" min="0" max="20" value="1" />
+          <input type="number" id="guestCount" min="0" max="15" value="1" />
         </div>
 
         <div class="field">
-          <label for="eventsAttending">Which Event(s)?</label>
-          <input type="text" id="eventsAttending" placeholder="e.g. Mehndi, Barat, Walima" />
+          <label for="songReq">A Song That Gets You Dancing</label>
+          <input type="text" id="songReq" placeholder="Song title / artist" />
         </div>
 
         <div class="field">
-          <label for="songReq">Special Note / Song Request</label>
-          <input type="text" id="songReq" placeholder="Your wishes or song request" />
+          <label for="childrenInfo">Children Attending (Please include names and ages)</label>
+          <input type="text" id="childrenInfo" placeholder="e.g. Ali (6), Sara (9)" />
         </div>
 
         <button type="submit" class="submit-btn">Submit</button>
@@ -658,45 +667,41 @@
   </div>
 
   <script>
+    // 1. Open Wax Seal Envelope
     const envelopeOverlay = document.getElementById("envelope-overlay");
     const openInviteBtn = document.getElementById("openInviteBtn");
     const bgMusic = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
-    const musicIcon = document.getElementById("musicIcon");
     let isPlaying = false;
 
-    function toggleMusic() {
-      if (!bgMusic.currentSrc) {
-        musicIcon.textContent = isPlaying ? "▶" : "❚❚";
+    openInviteBtn.addEventListener("click", () => {
+      envelopeOverlay.classList.add("opened");
+      if (bgMusic.querySelector("source") || bgMusic.src) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.textContent = "❚❚";
+        }).catch(() => {});
+      }
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (!bgMusic.querySelector("source") && !bgMusic.src) {
+        musicBtn.textContent = isPlaying ? "▶" : "❚❚";
         isPlaying = !isPlaying;
         return;
       }
       if (isPlaying) {
         bgMusic.pause();
-        musicIcon.textContent = "▶";
-        isPlaying = false;
+        musicBtn.textContent = "▶";
       } else {
-        bgMusic.play().then(() => {
-          musicIcon.textContent = "❚❚";
-          isPlaying = true;
-        }).catch(() => {});
+        bgMusic.play().catch(() => {});
+        musicBtn.textContent = "❚❚";
       }
-    }
-
-    openInviteBtn.addEventListener("click", () => {
-      envelopeOverlay.classList.add("opened");
-      if (bgMusic.currentSrc) {
-        bgMusic.play().then(() => {
-          musicIcon.textContent = "❚❚";
-          isPlaying = true;
-        }).catch(() => {});
-      }
+      isPlaying = !isPlaying;
     });
 
-    musicBtn.addEventListener("click", toggleMusic);
-
-    // Countdown to Mehndi (27 Dec 2026)
-    const targetDate = new Date("2026-12-27T18:00:00").getTime();
+    // 2. Live Countdown to Wedding Date (Sep 27, 2026)
+    const targetDate = new Date("2026-09-27T17:00:00").getTime();
 
     function updateCountdown() {
       const now = Date.now();
@@ -716,7 +721,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // RSVP Modal
+    // 3. RSVP Modal & Form Submission
     const rsvpModal = document.getElementById("rsvpModal");
     const openRsvpBtn = document.getElementById("openRsvpBtn");
     const closeRsvpBtn = document.getElementById("closeRsvpBtn");
